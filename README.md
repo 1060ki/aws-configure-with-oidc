@@ -11,7 +11,7 @@ version: 2.1
 
 orbs:
   aws-cli: circleci/aws-cli@2.1.0
-  aws-configure-with-oidc: l060ki/aws-configure-with-oidc@0.1.2
+  aws-configure-with-oidc: l060ki/aws-configure-with-oidc@0.3.0
 
 jobs:
   build:
@@ -22,6 +22,7 @@ jobs:
     steps:
       - aws-configure-with-oidc/assume-role:
           role-arn: AWS_IAM_ROLE_ARN
+          oidc-token-version: v3
       - run:
           name:
           command: |

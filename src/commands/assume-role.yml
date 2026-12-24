@@ -10,6 +10,15 @@ parameters:
     type: integer
     default: 900
     description: "The duration, in seconds, of the role session"
+  oidc-token-version:
+    type: enum
+    enum: ["v2", "v3"]
+    default: "v2"
+    description: >
+      The CircleCI OIDC token to assume the role with: v2 ($CIRCLE_OIDC_TOKEN_V2) or v3 ($CIRCLE_OIDC_TOKEN_V3).
+      V3 is recommended, and is required for trust policies that restrict by repository or branch.
+      The role's trust policy must match the V3 sub claim. V3 tokens are not issued for pipelines
+      without a checkout source.
 
 steps:
   - aws-cli/install
@@ -17,5 +26,6 @@ steps:
       environment:
         PARAM_ROLE_ARN: <<parameters.role-arn>>
         PARAM_DURATION_SECOND: <<parameters.duration-second>>
+        PARAM_OIDC_TOKEN_VERSION: <<parameters.oidc-token-version>>
       name: Configure aws credential
       command: <<include(scripts/assume_role.sh)>>
